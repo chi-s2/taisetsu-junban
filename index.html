@@ -36,13 +36,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #3a6ea5;outline-offset:2p
 .slots .now{border-color:var(--deep)}
 .link{width:100%;height:auto;display:block;margin:10px 0}
 .link text{font-size:15px;fill:var(--ink)}.link .s{fill:var(--sub);font-size:13px}.link .h{font-weight:700}
-.key{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0;margin:10px 0;font-size:14px}
-.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
-.bar{display:grid;grid-template-columns:5.6em 1fr 2.6em;gap:8px;align-items:center;font-size:14px;margin:12px 0}
-.bar div{display:flex;gap:2px;height:20px}.bar i{display:block;height:100%}.bar i:last-child{border-radius:0 4px 4px 0}
-.bar em{font-style:normal;text-align:right;font-weight:700}
+.bar{margin:16px 0}.bar b{display:block;line-height:1.5}
+.bar div{background:var(--gray);height:16px;border-radius:0 4px 4px 0;margin:4px 0}.bar i{display:block;height:100%;background:#C24B67;border-radius:0 4px 4px 0}
+.bar small{display:block;color:var(--sub);font-size:14px;line-height:1.6}
+.none{background:var(--gray);border-radius:12px;padding:12px 16px;font-size:15px}
 details{margin:14px 0}summary{cursor:pointer;color:var(--deep);font-weight:700;font-size:15px;padding:8px 0}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:7px 2px;text-align:center}th:first-child{text-align:left}
 .read{list-style:none;padding:0;margin:14px 0}.read li{background:var(--light);border-radius:12px;padding:14px 16px;margin:10px 0}.read b{display:block;color:var(--deep)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chips button{font:inherit;font-size:15px;min-height:46px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
@@ -92,12 +90,12 @@ const b=app.querySelector('[data-go=next]');b.disabled=left>0;b.textContent=left
 function calc(){const sc=AREAS.map((_,i)=>({i,p:0,f:0,q:[0,0,0,0]}));ans.slice(1).forEach((a,k)=>a.forEach((i,n)=>{sc[i].p+=3-n;sc[i].q[k]=3-n;if(!n)sc[i].f++}));
 const all=[...sc].sort((x,y)=>y.p-x.p||y.f-x.f||x.i-y.i),used=all.slice(0,3).map(x=>x.i),want=ans[0],same=want.filter(i=>used.includes(i)),late=want.filter(i=>!used.includes(i));
 return{sc,all,used,want,same,late,type:same.length===3?"A":same.length?"B":"C"}}
-const COL=["#C24B67","#2B6CB0","#A86400","#0F8A73"],SRC=["お金","時間","空間","エネルギー"];
+const SRC=["使ったお金","使った時間","持ち物","元気が出る話"];
 function linkChart(r){const W=340,top=44,gap=38,y=n=>top+gap*n,ly=n=>top+gap*(n*2+1),pos=i=>r.all.findIndex(x=>x.i===i);
-return `<svg class="link" viewBox="0 0 ${W} ${top+gap*6+22}" role="img" aria-label="${r.want.map((i,n)=>`大切にしたい${n+1}番の${name(i)}は、実際は${r.all[pos(i)].p?pos(i)+1+"番":"0点"}`).join("。")}"><text class="s h" x="0" y="16">大切にしたい</text><text class="s h" x="${W}" y="16" text-anchor="end">実際に使っている</text>
+return `<svg class="link" viewBox="0 0 ${W} ${top+gap*6+22}" role="img" aria-label="${r.want.map((i,n)=>`大切にしたい${n+1}番の${name(i)}は、実際は${r.all[pos(i)].p?pos(i)+1+"番":"出てきていません"}`).join("。")}"><text class="s h" x="0" y="16">大切にしたい</text><text class="s h" x="${W}" y="16" text-anchor="end">実際に使っている</text>
 ${r.want.map((i,n)=>{const ok=r.used.includes(i),c=ok?"#B8435F":"#8A6670";return `<path d="M118 ${ly(n)}C165 ${ly(n)} 165 ${y(pos(i))} 212 ${y(pos(i))}" fill="none" stroke="${c}" stroke-width="${ok?4:2}" stroke-linecap="round"/><circle cx="118" cy="${ly(n)}" r="6" fill="${c}" stroke="#fff" stroke-width="2"/>`}).join("")}
 ${r.want.map((i,n)=>`<text x="0" y="${ly(n)+5}"><tspan class="s">${n+1}番 </tspan><tspan class="h">${name(i)}</tspan></text>`).join("")}
-${r.all.map((x,n)=>{const w=r.want.includes(x.i),ok=w&&n<3;return `<circle cx="212" cy="${y(n)}" r="${w?6:4}" fill="${ok?"#B8435F":w?"#8A6670":"#cbbcc1"}" stroke="#fff" stroke-width="2"/><text x="226" y="${y(n)+5}"><tspan class="s">${x.p?n+1+"番":"0点"} </tspan><tspan class="${w?"h":""}">${name(x.i)}</tspan></text>`}).join("")}</svg>`}
+${r.all.map((x,n)=>{const w=r.want.includes(x.i),ok=w&&n<3;return `<circle cx="212" cy="${y(n)}" r="${w?6:4}" fill="${ok?"#B8435F":w?"#8A6670":"#cbbcc1"}" stroke="#fff" stroke-width="2"/><text x="226" y="${y(n)+5}"><tspan class="s">${x.p?n+1+"番":"なし"} </tspan><tspan class="${w?"h":""}">${name(x.i)}</tspan></text>`}).join("")}</svg>`}
 function reading(r){const o=[],t=r.all[0],k=t.q.filter(Boolean).length;
 o.push([`いちばん使っているのは「${name(t.i)}」`,`4つの質問のうち、${k}つで選ばれました。今のあなたの毎日の、真ん中にあるものです。`]);
 if(r.late.length){const i=r.late[0],n=r.want.indexOf(i)+1,x=r.sc[i],m=r.all.findIndex(z=>z.i===i)+1;o.push([`「${name(i)}」が、後回しになっているかもしれません`,`大切にしたい${n}番ですが、実際は${x.p?m+"番でした":"4つの質問に出てきませんでした"}。`])}
@@ -108,7 +106,7 @@ const KINDS=["結果を読み解いてもらう","1週間の予定に入れて�
 function prompt(r){const l=a=>a.map((i,n)=>`${n+1}番 ${name(i)}`).join("、"),base=`私は「大切なものの順番」の診断をしました。結果は次のとおりです。
 
 ・大切だと思っている順番：${l(r.want)}
-・実際に使っている順番：${r.all.filter(x=>x.p).map((x,n)=>`${n+1}番 ${name(x.i)}（${x.p}点）`).join("、")}
+・実際に使っている順番：${r.all.filter(x=>x.p).map((x,n)=>`${n+1}番 ${name(x.i)}`).join("、")}
 ${QS.slice(1).map((q,n)=>`・${["お金をよく使うもの","時間をよく使うもの","身の回りに多いもの","話すと元気が出るもの"][n]}：${ans[n+1].map(name).join("、")}`).join("\n")}
 ・これからもっと大切にしたい分野：${name(up)}
 
@@ -127,11 +125,11 @@ return base+[`この結果を読んで、次の3つを教えてください。
 3. 今週ひとつだけ減らすなら、どれがよいかを選んで、始め方を教えてください`][kind]+end}
 function result(){const r=calc();if(up===null)up=r.late.length?r.late[0]:r.want[0];
 show(`<div class="band"><p class="sub" style="margin:0">あなたの結果</p><h2>今は「${name(r.used[0])}」が、真ん中にある毎日</h2><p><b>${TYPES[r.type][0]}</b></p><p style="margin-bottom:0">${TYPES[r.type][1]}</p></div>
-<h3>大切にしたい順番は、実際は何番？</h3>${linkChart(r)}<p class="sub">濃いピンクの太い線は、実際も3番までに入っている分野です。${r.late.length?"細い線は、4番より下になっている分野です。":""}</p>
-<section class="res"><h2>何に、どれだけ使っている？</h2><ul class="key">${SRC.map((x,k)=>`<li><i style="background:${COL[k]}"></i>${x}</li>`).join("")}</ul>
-${r.all.map(x=>`<div class="bar"><span>${name(x.i)}</span><div>${x.q.map((v,k)=>v?`<i style="width:calc(${v/12*100}% - 2px);background:${COL[k]}" title="${name(x.i)}：${SRC[k]} ${v}点"></i>`:"").join("")}</div><em>${x.p}点</em></div>`).join("")}
-<p class="sub">1番は3点、2番は2点、3番は1点。同じ点の時は、1番に選んだ回数が多いほうを上にしています。</p>
-<details><summary>点数を表で見る</summary><table><tr><th>分野</th>${SRC.map(x=>`<th>${x}</th>`).join("")}<th>合計</th></tr>${r.all.map(x=>`<tr><th>${name(x.i)}</th>${x.q.map(v=>`<td>${v}</td>`).join("")}<td><b>${x.p}</b></td></tr>`).join("")}</table></details></section>
+<h3>大切にしたい順番は、実際は何番？</h3>${linkChart(r)}<p class="sub">濃いピンクの太い線は、実際も3番までに入っている分野です。${r.late.length?"細い線は、4番より下か、答えに出てこなかった分野です。「なし」は、出てこなかったという意味です。":""}</p>
+<section class="res"><h2>今の毎日に、多いものは？</h2><p>使ったお金・使った時間・持ち物・元気が出る話。この4つの答えをまとめました。<b>棒が長いほど、今の毎日によく出てくる分野です。</b></p>
+${r.all.filter(x=>x.p).map((x,n)=>`<div class="bar"><b>${n+1}番　${name(x.i)}</b><div><i style="width:${x.p/12*100}%"></i></div><small>${x.q.map((v,k)=>v?`${SRC[k]}の${4-v}番`:"").filter(Boolean).join("、")}</small></div>`).join("")}
+${r.all.some(x=>!x.p)?`<p class="none">4つの答えに出てこなかった分野：<b>${r.all.filter(x=>!x.p).map(x=>name(x.i)).join("、")}</b></p>`:""}
+<details><summary>棒の長さの決め方</summary><p class="sub">1番に選ぶと3点、2番は2点、3番は1点として足しています。4つとも1番なら、棒がいっぱいになります。同じ点の時は、1番に選んだ回数が多いほうを上にしています。</p></details></section>
 <section class="res"><h2>グラフから分かること</h2><ul class="read">${reading(r).map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join("")}</ul>
 <p>順番は、子育てや介護、仕事の忙しさなど、人生の時期で変わります。正解の順番はありません。</p></section>
 <section class="res"><h2>これから、もっと大切にしたいのは？</h2><p>1つだけ選んでください。今のままでいい方は、いちばん続けたいものを。</p><div class="chips" id="up">${AREAS.map((x,i)=>`<button type="button" data-up="${i}">${x[0]}</button>`).join("")}</div>
