@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>大切なものの順番　診断シート</title>
+<title>理想の暮らしを叶える　お金と時間の価値観診断シート</title>
 <style>
 :root{--pink:#E8899E;--deep:#B8435F;--light:#FCEEF1;--light2:#FBE7EC;--gray:#F4F1F2;--mauve:#8A6670;--ink:#1F1F1F;--sub:#555;--line:#E3D3D8}
 *{box-sizing:border-box}
@@ -76,7 +76,7 @@ const app=document.getElementById("app"),name=i=>AREAS[i][0];
 let step=-1,ans,up,kind;
 const reset=()=>{step=-1;ans=QS.map(()=>[]);up=null;kind=0};
 const show=h=>{app.innerHTML=h;scrollTo(0,0);const t=app.querySelector("h1,h2");if(t&&step>=0){t.tabIndex=-1;t.focus({preventScroll:true})}};
-function start(){show(`<div class="band"><p class="sub" style="margin:0">マルシェ特典　2027年1月</p><h1>大切なものの順番</h1><p style="margin-bottom:0"><b>お金と時間の使い方で分かる　診断シート</b></p></div>
+function start(){show(`<div class="band"><p class="sub" style="margin:0">マルシェ特典　2027年1月</p><p style="margin:10px 0 0"><b>理想の暮らしを叶える</b></p><h1 style="margin-top:4px">お金と時間の<br>価値観診断シート</h1></div>
 <p>5つの質問に、1番・2番・3番を選んで答えるだけです。<br>「大切だと思っている順番」と「実際に使っている順番」を並べて見られます。</p>
 <div class="card"><p style="margin-top:0"><b>最後に、AIへの相談文ができます</b></p><p style="margin-bottom:0" class="sub">あなたの答えが入った文を、コピーしてAIに貼るだけ。これからの過ごし方を、一緒に考えてもらえます。</p></div>
 <p class="sub">かかる時間は3分ほど。答えはこのページの中だけで使い、どこにも送られません。</p>
@@ -103,7 +103,7 @@ const e=r.all.filter(x=>x.q[3]>=2&&!x.q[1]).sort((x,y)=>y.q[3]-x.q[3])[0];if(e)o
 const h=r.all.find(x=>x.q[0]+x.q[1]>=4&&!x.q[3]);if(h)o.push([`「${name(h.i)}」に、たくさん力を使っています`,"お金や時間はよく使っていますが、元気が出る話には入っていませんでした。人に頼めることや、減らせることがないか、見てみるのもおすすめです。"]);
 return o}
 const KINDS=["結果を読み解いてもらう","1週間の予定に入れてもらう","減らすことを考えてもらう"];
-function prompt(r){const l=a=>a.map((i,n)=>`${n+1}番 ${name(i)}`).join("、"),base=`私は「大切なものの順番」の診断をしました。結果は次のとおりです。
+function prompt(r){const l=a=>a.map((i,n)=>`${n+1}番 ${name(i)}`).join("、"),base=`私は「お金と時間の価値観診断シート」の診断をしました。結果は次のとおりです。
 
 ・大切だと思っている順番：${l(r.want)}
 ・実際に使っている順番：${r.all.filter(x=>x.p).map((x,n)=>`${n+1}番 ${name(x.i)}`).join("、")}
